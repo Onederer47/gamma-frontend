@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GAMMA</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="logo">
+                <img src="logo.png" alt="GAMMA" />
+            </div>
+
+            <div class="search">
+                <input type="text" class="search-input" placeholder="Искать товары" />
+                <button class="favorites-btn" data-page="favorites">
+                    <svg viewBox="0 0 24 24" class="fav-icon" aria-hidden="true">
+                        <path
+                            d="M12 21s-6-4.35-9-8.28C-1 7.5 3 3 7.5 5.5 9 6.3 10.5 8 12 9.5 13.5 8 15 6.3 16.5 5.5 21 3 25 7.5 21 12.72 18 16.65 12 21 12 21z" />
+                    </svg>
+                    <span class="fav-text">Избранное</span>
+                    <span class="favorites-badge">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main id="app-content">
+            <!-- сюда будем подставлять экраны -->
+        </main>
+
+        <!-- BOTTOM NAV -->
+        <nav class="bottom-nav">
+            <button data-page="home" class="nav-item active">
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none">
+                    <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-10.5z" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="nav-text">Главная</span>
+            </button>
+
+            <button data-page="categories" class="nav-item">
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none">
+                    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"
+                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="nav-text">Категории</span>
+            </button>
+
+            <button data-page="cart" class="nav-item">
+                <div class="nav-icon-wrapper">
+                    <svg viewBox="0 0 24 24" class="nav-icon" fill="none">
+                        <circle cx="9" cy="21" r="1.5" />
+                        <circle cx="18" cy="21" r="1.5" />
+                        <path d="M3 3h2l2.5 12h11l2-8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <!-- badge только у корзины -->
+                    <div class="cart-badge">33</div>
+                </div>
+                <span class="nav-text">Корзина</span>
+            </button>
+
+            <button data-page="profile" class="nav-item">
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none">
+                    <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M4 21c1.5-4 14.5-4 16 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span class="nav-text">Профиль</span>
+            </button>
+        </nav>
+    </div>
+
+    <div class="image-modal">
+        <img src="" id="modalImage" />
+    </div>
+
+    <div id="orderPopup" class="order-popup">
+        Заказ оформлен ✅
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
