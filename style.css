@@ -1601,6 +1601,79 @@ button {
     right: 8px;
 }
 
+body {
+    padding-bottom: 120px;
+}
+
+.fixed-bottom-btn {
+    position: fixed;
+    bottom: 80px;
+    left: 16px;
+    right: 16px;
+    height: 56px;
+    max-width: 500px;
+    width: auto;
+    margin: 0 auto;
+    background: #ff5a5f;
+    color: white;
+    font-weight: 600;
+    border: none;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    box-shadow: 0 12px 30px rgba(255, 90, 95, 0.28);
+}
+
+.fixed-bottom-btn span {
+    pointer-events: none;
+}
+
+.fixed-bottom-btn {
+    position: fixed;
+    bottom: 85px;
+    left: 16px;
+    right: 16px;
+    height: 52px;
+    max-width: 420px;
+    background: #ff5a5f;
+    color: white;
+    border-radius: 16px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    margin: 0 auto;
+    z-index: 1000;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.fixed-bottom-btn:active {
+    transform: scale(0.98);
+}
+
+.btn-price {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.btn-text {
+    font-weight: 500;
+    font-size: 14px;
+    margin-left: auto;
+}
+
+.divider {
+    width: 1px;
+    height: 20px;
+    margin: 0 14px;
+    background: rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+}
+
 .favorite-btn {
     position: absolute;
     top: 6px;
@@ -1632,4 +1705,47 @@ button {
 
 .favorite-btn:active {
     transform: scale(0.92);
+}
+
+.fixed-bottom-btn {
+    position: fixed;
+    bottom: 90px;
+    left: 16px;
+    right: 16px;
+
+    height: 44px;
+    max-width: 360px;
+
+    background: #ff5a5f;
+    color: white;
+
+    border-radius: 12px;
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 14px;
+
+    margin: 0 auto;
+    z-index: 1000;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+}
+
+.btn-price {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.btn-text {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.divider {
+    width: 1px;
+    height: 16px;
+    background: rgba(255, 255, 255, 0.3);
 }

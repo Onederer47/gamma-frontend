@@ -476,7 +476,7 @@ function renderCart() {
         <div class="cart-total">
           Итого: <span>${total} сум</span>
         </div>
-        <button class="checkout-btn bottom-action-btn" data-action="checkout">
+        <button class="fixed-bottom-btn" data-action="checkout">
           <span>Оформить заказ</span>
         </button>
       </div>
@@ -963,6 +963,81 @@ document.addEventListener("click", e => {
     }
   }
 });
+
+function renderCart() {
+  const storedCart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  if (storedCart.length === 0) {
+    content.innerHTML = `
+      <div class="page cart-page">
+        <div class="cart-header">
+          <h3>Корзина</h3>
+        </div>
+
+        <div class="cart-empty">
+          <div class="cart-empty-icon">🛒</div>
+          <h4>Корзина пуста</h4>
+          <p>Добавьте товары из каталога</p>
+        </div>
+
+        <button class="cart-back-btn" data-page="home">
+          Перейти к покупкам
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  const total = storedCart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  content.innerHTML = `
+    <div class="page cart-page">
+      <div class="cart-header">
+        <h3>Корзина</h3>
+      </div>
+
+      <div class="cart-items">
+        ${storedCart.map(item => `
+          <div class="cart-item">
+            <div class="cart-left">
+              <div class="cart-img">
+                ${renderImageTag(item.image || DEFAULT_IMAGE, item.title || "")}
+              </div>
+            </div>
+
+            <div class="cart-right">
+              <div class="cart-title">${item.title}</div>
+              <div class="cart-price">${item.price} сум</div>
+
+              <div class="cart-controls">
+                <button class="qty-btn" data-action="minus" data-id="${item.id}">−</button>
+                <span class="qty">${item.qty || 1}</span>
+                <button class="qty-btn" data-action="plus" data-id="${item.id}">+</button>
+
+                <button class="delete-btn" data-action="delete" data-id="${item.id}">
+                  Удалить
+                </button>
+              </div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="cart-summary">
+        <div class="cart-total">
+          Итого: <span>${total} сум</span>
+        </div>
+        <button class="fixed-bottom-btn" data-action="checkout">
+          <span class="btn-price">${total} сум</span>
+          <span class="divider"></span>
+          <span class="btn-text">Оформить заказ</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  setupImageLoading(content);
+}
 
 navButtons.forEach(btn => {
   btn.addEventListener("click", () => {
